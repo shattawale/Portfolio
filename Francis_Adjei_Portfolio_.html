@@ -1,0 +1,1023 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Francis Adjei — Data Analyst & Engineer. Digital portfolio showcasing data analytics, visualization, and software engineering projects.">
+<title>Francis Adjei — Data Analytics Portfolio</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=Source+Sans+3:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --navy-900: #0a1628;
+    --navy-800: #111d35;
+    --navy-700: #1a2a4a;
+    --navy-600: #243b6a;
+    --navy-500: #2e4d8a;
+    --slate-100: #f1f5f9;
+    --slate-200: #e2e8f0;
+    --slate-300: #cbd5e1;
+    --slate-400: #94a3b8;
+    --slate-500: #64748b;
+    --slate-600: #475569;
+    --slate-700: #334155;
+    --white: #ffffff;
+    --accent: #3b82f6;
+    --accent-light: #60a5fa;
+    --accent-subtle: rgba(59, 130, 246, 0.08);
+    --gold: #d4a853;
+    --gold-light: #e8c878;
+    --success: #10b981;
+    --red: #ef4444;
+  }
+  *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+  html { scroll-behavior: smooth; scroll-padding-top: 80px; }
+  body { font-family: 'Source Sans 3', sans-serif; color: var(--slate-700); background: var(--white); line-height: 1.7; font-size: 16px; -webkit-font-smoothing: antialiased; }
+
+  /* ─── SKIP LINK (Accessibility) ─── */
+  .skip-link { position: absolute; top: -100px; left: 1rem; background: var(--gold); color: var(--navy-900); padding: 8px 16px; border-radius: 4px; font-weight: 600; z-index: 9999; transition: top 0.2s; }
+  .skip-link:focus { top: 1rem; }
+
+  /* ─── PRELOADER ─── */
+  .preloader { position: fixed; inset: 0; z-index: 9999; background: var(--navy-900); display: flex; align-items: center; justify-content: center; flex-direction: column; gap: 1.5rem; transition: opacity 0.5s, visibility 0.5s; }
+  .preloader.hidden { opacity: 0; visibility: hidden; pointer-events: none; }
+  .preloader-spinner { width: 48px; height: 48px; border: 3px solid rgba(212,168,83,0.15); border-top-color: var(--gold); border-radius: 50%; animation: spin 0.8s linear infinite; }
+  .preloader-text { font-family: 'DM Serif Display', serif; color: var(--slate-400); font-size: 1rem; letter-spacing: 2px; }
+  @keyframes spin { to { transform: rotate(360deg); } }
+
+  /* ─── SCROLL PROGRESS ─── */
+  .scroll-progress { position: fixed; top: 0; left: 0; z-index: 200; height: 3px; width: 0%; background: linear-gradient(90deg, var(--gold), var(--accent), var(--gold-light)); box-shadow: 0 0 8px rgba(212,168,83,0.4); }
+
+  /* ─── NAV ─── */
+  nav { position: fixed; top: 0; left: 0; right: 0; z-index: 100; background: rgba(10, 22, 40, 0.97); backdrop-filter: blur(12px); border-bottom: 1px solid rgba(255,255,255,0.06); transition: box-shadow 0.3s; }
+  nav.scrolled { box-shadow: 0 4px 30px rgba(0,0,0,0.25); }
+  .nav-inner { max-width: 1200px; margin: 0 auto; display: flex; align-items: center; justify-content: space-between; padding: 0 2rem; height: 70px; }
+  .nav-logo { font-family: 'DM Serif Display', serif; color: var(--white); font-size: 1.35rem; text-decoration: none; letter-spacing: 0.5px; }
+  .nav-logo span { color: var(--gold); }
+  .nav-links { display: flex; gap: 2rem; list-style: none; }
+  .nav-links a { color: var(--slate-300); text-decoration: none; font-size: 0.875rem; font-weight: 500; letter-spacing: 0.5px; text-transform: uppercase; transition: color 0.25s; position: relative; }
+  .nav-links a::after { content: ''; position: absolute; bottom: -4px; left: 0; width: 0; height: 2px; background: var(--gold); transition: width 0.3s; }
+  .nav-links a:hover, .nav-links a.active { color: var(--white); }
+  .nav-links a:hover::after, .nav-links a.active::after { width: 100%; }
+  .hamburger { display: none; background: none; border: none; cursor: pointer; flex-direction: column; gap: 5px; padding: 4px; }
+  .hamburger span { width: 24px; height: 2px; background: var(--white); transition: 0.3s; }
+
+  /* ─── BACK TO TOP ─── */
+  .back-to-top { position: fixed; bottom: 2rem; right: 2rem; z-index: 90; width: 48px; height: 48px; background: linear-gradient(135deg, var(--navy-800), var(--navy-700)); border: 1.5px solid rgba(212,168,83,0.3); border-radius: 50%; cursor: pointer; display: flex; align-items: center; justify-content: center; opacity: 0; transform: translateY(20px) scale(0.8); transition: all 0.35s cubic-bezier(0.16, 1, 0.3, 1); box-shadow: 0 4px 20px rgba(0,0,0,0.3); }
+  .back-to-top.visible { opacity: 1; transform: translateY(0) scale(1); }
+  .back-to-top:hover { transform: translateY(-3px) scale(1.08); border-color: var(--gold); box-shadow: 0 8px 30px rgba(212,168,83,0.2); }
+
+  /* ─── THEME TOGGLE ─── */
+  .theme-toggle { position: fixed; bottom: 2rem; left: 2rem; z-index: 90; width: 48px; height: 48px; background: linear-gradient(135deg, var(--navy-800), var(--navy-700)); border: 1.5px solid rgba(255,255,255,0.1); border-radius: 50%; cursor: pointer; display: flex; align-items: center; justify-content: center; font-size: 1.2rem; box-shadow: 0 4px 20px rgba(0,0,0,0.3); transition: all 0.35s; }
+  .theme-toggle:hover { transform: scale(1.08); border-color: var(--gold); }
+
+  /* ─── DARK MODE ─── */
+  body.dark-mode { background: #0d1117; color: var(--slate-300); }
+  body.dark-mode .bg-alt { background: linear-gradient(180deg, #161b22, #0d1117); }
+  body.dark-mode .section-title { color: var(--white); }
+  body.dark-mode .section-subtitle, body.dark-mode .about-content p, body.dark-mode .project-content p, body.dark-mode .project-outcomes li, body.dark-mode .info-list li, body.dark-mode .tl-desc { color: var(--slate-400); }
+  body.dark-mode .about-sidebar, body.dark-mode .skill-category, body.dark-mode .cert-card, body.dark-mode .contact-card, body.dark-mode .project-card { background: #161b22; border-color: #21262d; }
+  body.dark-mode .about-content h3, body.dark-mode .project-content h3, body.dark-mode .skill-category h4, body.dark-mode .cert-card h5, body.dark-mode .contact-card h4, body.dark-mode .profile-block h3, body.dark-mode .tl-title { color: var(--white); }
+  body.dark-mode .skill-tags span { background: rgba(255,255,255,0.06); border-color: #21262d; color: var(--slate-300); }
+  body.dark-mode .reflection-note { background: rgba(255,255,255,0.04); }
+  body.dark-mode .reflection-note p { color: var(--slate-400); }
+  body.dark-mode .project-card:hover { border-color: var(--accent); }
+  body.dark-mode .filter-btn { background: rgba(255,255,255,0.06); border-color: #21262d; color: var(--slate-400); }
+
+  /* ─── HERO ─── */
+  .hero { background: linear-gradient(160deg, var(--navy-900) 0%, var(--navy-800) 40%, var(--navy-700) 100%); min-height: 100vh; display: flex; align-items: center; position: relative; overflow: hidden; padding-top: 70px; }
+  .hero::before { content: ''; position: absolute; inset: 0; background: radial-gradient(ellipse 600px 600px at 75% 20%, rgba(59,130,246,0.07) 0%, transparent 70%), radial-gradient(ellipse 400px 400px at 20% 80%, rgba(212,168,83,0.05) 0%, transparent 70%); }
+  .hero-grid { position: absolute; inset: 0; opacity: 0.03; background-image: linear-gradient(rgba(255,255,255,0.5) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,0.5) 1px, transparent 1px); background-size: 60px 60px; }
+  .hero-particles { position: absolute; inset: 0; z-index: 1; overflow: hidden; pointer-events: none; }
+  .particle { position: absolute; width: 4px; height: 4px; background: rgba(212,168,83,0.25); border-radius: 50%; animation: float linear infinite; }
+  @keyframes float { 0% { transform: translateY(0) translateX(0); opacity: 0; } 10% { opacity: 1; } 90% { opacity: 1; } 100% { transform: translateY(-100vh) translateX(40px); opacity: 0; } }
+  .hero-inner { max-width: 1200px; margin: 0 auto; padding: 4rem 2rem; position: relative; z-index: 2; display: grid; grid-template-columns: 1fr 1fr; gap: 4rem; align-items: center; }
+  .hero-text { animation: fadeUp 0.8s ease-out; }
+  .hero-label { display: inline-flex; align-items: center; gap: 8px; background: rgba(212,168,83,0.12); border: 1px solid rgba(212,168,83,0.25); padding: 6px 16px; border-radius: 50px; font-size: 0.8rem; color: var(--gold-light); font-weight: 600; letter-spacing: 1.5px; text-transform: uppercase; margin-bottom: 1.5rem; }
+  .hero-label::before { content: ''; width: 6px; height: 6px; background: var(--gold); border-radius: 50%; }
+  .hero h1 { font-family: 'DM Serif Display', serif; font-size: 3.5rem; color: var(--white); line-height: 1.15; margin-bottom: 1.25rem; font-weight: 400; }
+  .hero h1 .highlight { background: linear-gradient(135deg, var(--gold) 0%, var(--gold-light) 100%); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+  .typing-cursor { display: inline-block; width: 3px; height: 1em; background: var(--gold); margin-left: 4px; animation: blink 0.7s step-end infinite; vertical-align: text-bottom; }
+  @keyframes blink { 50% { opacity: 0; } }
+  .hero p { color: var(--slate-400); font-size: 1.15rem; line-height: 1.8; max-width: 520px; margin-bottom: 2rem; }
+  .hero-actions { display: flex; gap: 1rem; flex-wrap: wrap; }
+  .btn { display: inline-flex; align-items: center; gap: 8px; padding: 14px 28px; border-radius: 6px; font-family: 'Source Sans 3', sans-serif; font-size: 0.9rem; font-weight: 600; text-decoration: none; cursor: pointer; transition: all 0.3s; border: none; letter-spacing: 0.3px; }
+  .btn-primary { background: linear-gradient(135deg, var(--accent) 0%, #2563eb 100%); color: var(--white); box-shadow: 0 4px 15px rgba(59,130,246,0.3); }
+  .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 8px 25px rgba(59,130,246,0.4); }
+  .btn-outline { background: transparent; color: var(--slate-300); border: 1.5px solid var(--slate-500); }
+  .btn-outline:hover { border-color: var(--gold); color: var(--gold); transform: translateY(-2px); }
+  .hero-visual { display: flex; justify-content: center; align-items: center; animation: fadeUp 0.8s ease-out 0.2s both; }
+  .hero-card { background: rgba(255,255,255,0.04); border: 1px solid rgba(255,255,255,0.08); border-radius: 16px; padding: 2.5rem; backdrop-filter: blur(10px); width: 100%; max-width: 400px; }
+  .hero-card .initials { width: 90px; height: 90px; background: linear-gradient(135deg, var(--navy-600), var(--navy-500)); border: 2px solid var(--gold); border-radius: 50%; display: flex; align-items: center; justify-content: center; font-family: 'DM Serif Display', serif; font-size: 2rem; color: var(--gold); margin: 0 auto 1.5rem; box-shadow: 0 0 30px rgba(212,168,83,0.15); }
+  .stats-row { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 0.75rem; text-align: center; margin-top: 1.5rem; padding-top: 1.5rem; border-top: 1px solid rgba(255,255,255,0.08); }
+  .stat-item { position: relative; cursor: pointer; padding: 0.75rem 0.5rem; border-radius: 12px; transition: all 0.35s cubic-bezier(0.16, 1, 0.3, 1); }
+  .stat-item:hover { background: rgba(212,168,83,0.08); transform: translateY(-3px) scale(1.04); }
+  .stat-ring-wrap { width: 72px; height: 72px; margin: 0 auto 0.6rem; position: relative; }
+  .stat-ring-svg { width: 100%; height: 100%; transform: rotate(-90deg); }
+  .stat-ring-bg { fill: none; stroke: rgba(255,255,255,0.06); stroke-width: 4; }
+  .stat-ring-fill { fill: none; stroke: var(--gold); stroke-width: 4; stroke-linecap: round; stroke-dasharray: 175.9; stroke-dashoffset: 175.9; transition: stroke-dashoffset 1.5s cubic-bezier(0.16, 1, 0.3, 1), stroke 0.3s; filter: drop-shadow(0 0 4px rgba(212,168,83,0.3)); }
+  .stat-item:hover .stat-ring-fill { stroke: var(--accent-light); filter: drop-shadow(0 0 8px rgba(96,165,250,0.4)); }
+  .stat-ring-value { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; }
+  .stat-num { font-family: 'DM Serif Display', serif; font-size: 1.4rem; color: var(--gold); display: block; line-height: 1; transition: color 0.3s, transform 0.3s; }
+  .stat-item:hover .stat-num { color: var(--accent-light); transform: scale(1.1); }
+  .stat-label { font-size: 0.68rem; color: var(--slate-400); text-transform: uppercase; letter-spacing: 1px; margin-top: 2px; transition: color 0.3s; }
+  .stat-item:hover .stat-label { color: var(--slate-300); }
+  .stat-detail { max-height: 0; overflow: hidden; transition: max-height 0.4s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.3s; opacity: 0; text-align: left; }
+  .stat-item.expanded .stat-detail { max-height: 200px; opacity: 1; padding-top: 0.6rem; }
+  .stat-detail-list { list-style: none; }
+  .stat-detail-list li { font-size: 0.72rem; color: var(--slate-400); padding: 3px 0; display: flex; align-items: center; gap: 6px; border-bottom: 1px solid rgba(255,255,255,0.04); }
+  .stat-detail-list li:last-child { border: none; }
+  .stat-detail-list .detail-dot { width: 5px; height: 5px; border-radius: 50%; background: var(--gold); flex-shrink: 0; }
+  .stat-expand-hint { font-size: 0.6rem; color: var(--slate-500); margin-top: 4px; letter-spacing: 0.5px; transition: opacity 0.3s; }
+  .stat-item.expanded .stat-expand-hint { opacity: 0; }
+  .stat-pulse { position: absolute; top: 6px; right: 6px; width: 7px; height: 7px; background: var(--success); border-radius: 50%; animation: pulse 2s infinite; }
+  @keyframes pulse { 0%,100% { opacity: 1; transform: scale(1); } 50% { opacity: 0.5; transform: scale(1.4); } }
+
+  /* ─── SECTIONS ─── */
+  section { padding: 6rem 2rem; }
+  .section-inner { max-width: 1200px; margin: 0 auto; }
+  .section-header { text-align: center; margin-bottom: 4rem; }
+  .section-tag { font-size: 0.75rem; font-weight: 700; letter-spacing: 2.5px; text-transform: uppercase; color: var(--accent); margin-bottom: 0.75rem; display: block; }
+  .section-title { font-family: 'DM Serif Display', serif; font-size: 2.5rem; color: var(--navy-900); margin-bottom: 1rem; }
+  .section-subtitle { color: var(--slate-500); font-size: 1.05rem; max-width: 600px; margin: 0 auto; }
+  .divider-line { width: 50px; height: 3px; background: linear-gradient(90deg, var(--gold), var(--accent)); margin: 1.25rem auto 0; border-radius: 2px; }
+  .bg-alt { background: linear-gradient(180deg, var(--slate-100) 0%, #f8fafc 100%); }
+
+  /* ─── ABOUT ─── */
+  .about-grid { display: grid; grid-template-columns: 1fr 1.3fr; gap: 4rem; align-items: start; }
+  .about-sidebar { background: var(--white); border: 1px solid var(--slate-200); border-radius: 12px; padding: 2rem; box-shadow: 0 1px 3px rgba(0,0,0,0.04); }
+  .profile-block { text-align: center; padding-bottom: 1.5rem; border-bottom: 1px solid var(--slate-200); margin-bottom: 1.5rem; }
+  .profile-block .initials-sm { width: 80px; height: 80px; background: linear-gradient(135deg, var(--navy-800), var(--navy-700)); border-radius: 50%; display: flex; align-items: center; justify-content: center; font-family: 'DM Serif Display', serif; font-size: 1.5rem; color: var(--gold); margin: 0 auto 1rem; border: 2px solid var(--gold); }
+  .profile-block h3 { font-family: 'DM Serif Display', serif; color: var(--navy-900); font-size: 1.25rem; }
+  .profile-block p { color: var(--slate-500); font-size: 0.9rem; margin-top: 4px; }
+  .info-list { list-style: none; }
+  .info-list li { display: flex; align-items: center; gap: 12px; padding: 10px 0; font-size: 0.9rem; border-bottom: 1px solid var(--slate-100); color: var(--slate-600); }
+  .info-list li:last-child { border-bottom: none; }
+  .info-list .label { font-weight: 600; color: var(--navy-800); min-width: 90px; font-size: 0.82rem; text-transform: uppercase; letter-spacing: 0.5px; }
+  .info-list .icon { width: 32px; height: 32px; background: var(--accent-subtle); border-radius: 8px; display: flex; align-items: center; justify-content: center; color: var(--accent); font-size: 0.85rem; flex-shrink: 0; }
+  .about-content h3 { font-family: 'DM Serif Display', serif; font-size: 1.75rem; color: var(--navy-900); margin-bottom: 1.25rem; }
+  .about-content p { color: var(--slate-600); margin-bottom: 1rem; font-size: 1.02rem; }
+  .highlight-box { background: linear-gradient(135deg, var(--navy-900), var(--navy-800)); border-radius: 10px; padding: 1.75rem; margin-top: 1.5rem; color: var(--white); }
+  .highlight-box h4 { color: var(--gold); font-size: 0.8rem; text-transform: uppercase; letter-spacing: 1.5px; margin-bottom: 0.75rem; }
+  .highlight-box p { color: var(--slate-300); margin: 0; font-size: 0.95rem; }
+  .career-tags { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 1rem; }
+  .career-tags span { background: rgba(59,130,246,0.12); color: var(--accent-light); padding: 5px 14px; border-radius: 50px; font-size: 0.8rem; font-weight: 500; }
+
+  /* ─── TIMELINE ─── */
+  .timeline { margin-top: 3rem; }
+  .timeline h3 { font-family: 'DM Serif Display', serif; font-size: 1.5rem; color: var(--navy-900); margin-bottom: 2rem; text-align: center; }
+  body.dark-mode .timeline h3 { color: var(--white); }
+  .tl-track { position: relative; padding-left: 2.5rem; }
+  .tl-track::before { content: ''; position: absolute; left: 8px; top: 0; bottom: 0; width: 2px; background: linear-gradient(180deg, var(--gold), var(--accent), var(--gold)); border-radius: 2px; }
+  .tl-item { position: relative; padding-bottom: 2rem; }
+  .tl-item:last-child { padding-bottom: 0; }
+  .tl-dot { position: absolute; left: -2.5rem; top: 4px; width: 18px; height: 18px; border-radius: 50%; border: 3px solid var(--gold); background: var(--white); z-index: 2; transition: all 0.3s; }
+  body.dark-mode .tl-dot { background: #161b22; }
+  .tl-item:hover .tl-dot { background: var(--gold); transform: scale(1.3); box-shadow: 0 0 12px rgba(212,168,83,0.4); }
+  .tl-date { font-size: 0.75rem; color: var(--accent); font-weight: 700; letter-spacing: 1px; text-transform: uppercase; margin-bottom: 4px; }
+  .tl-title { font-weight: 700; color: var(--navy-900); font-size: 1rem; }
+  .tl-org { font-size: 0.88rem; color: var(--slate-500); font-style: italic; }
+  .tl-desc { font-size: 0.88rem; color: var(--slate-600); margin-top: 4px; }
+
+  /* ─── PROJECT FILTER ─── */
+  .filter-bar { display: flex; justify-content: center; gap: 0.75rem; margin-bottom: 2.5rem; flex-wrap: wrap; }
+  .filter-btn { padding: 8px 20px; border-radius: 50px; border: 1.5px solid var(--slate-200); background: var(--white); color: var(--slate-600); font-family: 'Source Sans 3', sans-serif; font-size: 0.85rem; font-weight: 600; cursor: pointer; transition: all 0.3s; }
+  .filter-btn:hover { border-color: var(--accent); color: var(--accent); }
+  .filter-btn.active { background: var(--accent); color: var(--white); border-color: var(--accent); box-shadow: 0 2px 10px rgba(59,130,246,0.25); }
+
+  /* ─── PROJECTS ─── */
+  .projects-grid { display: grid; gap: 2rem; }
+  .project-card { background: var(--white); border: 1px solid var(--slate-200); border-radius: 14px; overflow: hidden; transition: all 0.35s; box-shadow: 0 1px 3px rgba(0,0,0,0.04); display: grid; grid-template-columns: 1fr 1fr; }
+  .project-card.hidden-card { display: none; }
+  .project-card:hover { transform: translateY(-4px); box-shadow: 0 12px 40px rgba(10,22,40,0.1); border-color: var(--accent); }
+  .project-card.capstone { border: 2px solid var(--gold); }
+  .project-card.capstone:hover { border-color: var(--gold); }
+  .project-visual { background: linear-gradient(135deg, var(--navy-900), var(--navy-700)); padding: 2rem; display: flex; flex-direction: column; justify-content: center; align-items: center; min-height: 340px; position: relative; overflow: hidden; }
+  .project-visual::before { content: ''; position: absolute; inset: 0; background: radial-gradient(circle at 80% 20%, rgba(59,130,246,0.1) 0%, transparent 50%); }
+  .project-visual.gold-accent::before { background: radial-gradient(circle at 80% 20%, rgba(212,168,83,0.12) 0%, transparent 50%); }
+  .project-visual.green-accent::before { background: radial-gradient(circle at 80% 20%, rgba(16,185,129,0.12) 0%, transparent 50%); }
+  .project-visual.red-accent::before { background: radial-gradient(circle at 80% 20%, rgba(239,68,68,0.1) 0%, transparent 50%); }
+  .project-badge { position: absolute; top: 1.25rem; left: 1.25rem; background: rgba(212,168,83,0.2); border: 1px solid rgba(212,168,83,0.4); color: var(--gold-light); font-size: 0.7rem; font-weight: 700; text-transform: uppercase; letter-spacing: 1.5px; padding: 4px 12px; border-radius: 4px; z-index: 2; }
+  .project-num { position: absolute; top: 1.25rem; right: 1.25rem; font-family: 'DM Serif Display', serif; font-size: 3rem; color: rgba(255,255,255,0.06); line-height: 1; }
+  /* SVG viz area */
+  .viz-container { width: 100%; max-width: 280px; position: relative; z-index: 2; }
+  .viz-container svg { width: 100%; height: auto; }
+  .tech-stack { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 1.25rem; justify-content: center; position: relative; z-index: 2; }
+  .tech-stack span { background: rgba(255,255,255,0.1); border: 1px solid rgba(255,255,255,0.15); color: var(--slate-300); padding: 4px 12px; border-radius: 4px; font-size: 0.78rem; font-family: 'JetBrains Mono', monospace; }
+  .project-content { padding: 2.5rem; display: flex; flex-direction: column; justify-content: center; }
+  .project-content h3 { font-family: 'DM Serif Display', serif; font-size: 1.4rem; color: var(--navy-900); margin-bottom: 0.4rem; }
+  .project-meta { display: flex; align-items: center; gap: 1rem; margin-bottom: 1rem; flex-wrap: wrap; }
+  .project-date { font-size: 0.82rem; color: var(--slate-400); font-weight: 500; }
+  .project-role { font-size: 0.78rem; background: var(--accent-subtle); color: var(--accent); padding: 2px 10px; border-radius: 50px; font-weight: 600; }
+  .project-content p { color: var(--slate-600); font-size: 0.95rem; margin-bottom: 1rem; line-height: 1.65; }
+  .project-outcomes { list-style: none; margin-bottom: 1rem; }
+  .project-outcomes li { padding: 4px 0; font-size: 0.9rem; color: var(--slate-600); display: flex; align-items: baseline; gap: 8px; }
+  .project-outcomes li::before { content: '▸'; color: var(--accent); font-weight: 700; flex-shrink: 0; }
+  .project-skills { display: flex; flex-wrap: wrap; gap: 6px; padding-top: 1rem; border-top: 1px solid var(--slate-100); }
+  .project-skills span { background: var(--accent-subtle); color: var(--accent); padding: 4px 10px; border-radius: 4px; font-size: 0.78rem; font-weight: 600; }
+  .reflection-note { background: var(--slate-100); border-left: 3px solid var(--gold); padding: 1rem 1.25rem; border-radius: 0 6px 6px 0; margin-top: 1rem; }
+  .reflection-note p { font-size: 0.88rem; color: var(--slate-600); font-style: italic; margin: 0; }
+  .reflection-note strong { color: var(--navy-800); font-style: normal; font-size: 0.75rem; text-transform: uppercase; letter-spacing: 1px; display: block; margin-bottom: 4px; }
+
+  /* ─── SKILLS ─── */
+  .skills-wrapper { display: grid; grid-template-columns: 1fr 1fr; gap: 2rem; }
+  .skill-category { background: var(--white); border: 1px solid var(--slate-200); border-radius: 12px; padding: 2rem; box-shadow: 0 1px 3px rgba(0,0,0,0.04); transition: all 0.3s; }
+  .skill-category:hover { border-color: var(--accent); box-shadow: 0 4px 20px rgba(10,22,40,0.06); }
+  .skill-category h4 { font-family: 'DM Serif Display', serif; font-size: 1.15rem; color: var(--navy-900); margin-bottom: 1.25rem; display: flex; align-items: center; gap: 10px; }
+  .skill-category h4 .cat-icon { width: 36px; height: 36px; background: var(--accent-subtle); border-radius: 8px; display: flex; align-items: center; justify-content: center; font-size: 1rem; }
+  .skill-tags { display: flex; flex-wrap: wrap; gap: 8px; }
+  .skill-tags span { background: var(--slate-100); color: var(--slate-700); padding: 8px 16px; border-radius: 6px; font-size: 0.85rem; font-weight: 500; border: 1px solid var(--slate-200); transition: all 0.2s; cursor: pointer; position: relative; overflow: hidden; }
+  .skill-tags span:hover { background: var(--accent-subtle); color: var(--accent); border-color: var(--accent); }
+  .certs-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.25rem; margin-top: 3rem; }
+  .cert-card { background: var(--white); border: 1px solid var(--slate-200); border-radius: 10px; padding: 1.5rem; text-align: center; transition: all 0.3s; box-shadow: 0 1px 3px rgba(0,0,0,0.04); }
+  .cert-card:hover { border-color: var(--gold); box-shadow: 0 4px 20px rgba(0,0,0,0.06); }
+  .cert-icon { width: 48px; height: 48px; background: linear-gradient(135deg, rgba(212,168,83,0.1), rgba(212,168,83,0.05)); border-radius: 12px; display: flex; align-items: center; justify-content: center; margin: 0 auto 1rem; font-size: 1.3rem; }
+  .cert-card h5 { font-size: 0.92rem; color: var(--navy-900); font-weight: 600; margin-bottom: 4px; }
+  .cert-card p { font-size: 0.8rem; color: var(--slate-400); }
+
+  /* ─── RESUME ─── */
+  .resume-section { background: linear-gradient(135deg, var(--navy-900), var(--navy-800)); padding: 5rem 2rem; text-align: center; position: relative; overflow: hidden; }
+  .resume-section::before { content: ''; position: absolute; inset: 0; background: radial-gradient(ellipse at 50% 50%, rgba(59,130,246,0.06), transparent 70%); }
+  .resume-section .section-inner { position: relative; z-index: 2; }
+  .resume-section h2 { font-family: 'DM Serif Display', serif; font-size: 2.5rem; color: var(--white); margin-bottom: 1rem; }
+  .resume-section p { color: var(--slate-400); font-size: 1.05rem; max-width: 500px; margin: 0 auto 2rem; }
+  .resume-btns { display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap; }
+
+  /* ─── CONTACT ─── */
+  .contact-cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5rem; max-width: 800px; margin: 0 auto; }
+  .contact-card { background: var(--white); border: 1px solid var(--slate-200); border-radius: 12px; padding: 2rem; text-align: center; transition: all 0.3s; text-decoration: none; color: inherit; box-shadow: 0 1px 3px rgba(0,0,0,0.04); position: relative; }
+  .contact-card:hover { transform: translateY(-4px); box-shadow: 0 8px 30px rgba(10,22,40,0.08); border-color: var(--accent); }
+  .contact-card .c-icon { width: 52px; height: 52px; background: var(--accent-subtle); border-radius: 14px; display: flex; align-items: center; justify-content: center; margin: 0 auto 1rem; font-size: 1.3rem; }
+  .contact-card h4 { font-size: 0.95rem; color: var(--navy-900); font-weight: 600; margin-bottom: 4px; }
+  .contact-card p { font-size: 0.85rem; color: var(--slate-500); }
+  .tooltip { position: absolute; top: -40px; left: 50%; transform: translateX(-50%) translateY(6px); background: var(--navy-900); color: var(--white); padding: 6px 14px; border-radius: 6px; font-size: 0.75rem; white-space: nowrap; opacity: 0; pointer-events: none; transition: all 0.25s; box-shadow: 0 4px 12px rgba(0,0,0,0.2); }
+  .tooltip::after { content: ''; position: absolute; bottom: -5px; left: 50%; transform: translateX(-50%); border-left: 5px solid transparent; border-right: 5px solid transparent; border-top: 5px solid var(--navy-900); }
+  .contact-card:hover .tooltip { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+  /* ─── FOOTER ─── */
+  footer { background: var(--navy-900); padding: 2.5rem 2rem; text-align: center; border-top: 1px solid rgba(255,255,255,0.06); }
+  footer p { color: var(--slate-500); font-size: 0.85rem; }
+  footer a { color: var(--gold); text-decoration: none; }
+
+  /* ─── ANIMATIONS ─── */
+  @keyframes fadeUp { from { opacity: 0; transform: translateY(30px); } to { opacity: 1; transform: translateY(0); } }
+  .reveal { opacity: 0; transform: translateY(25px); transition: all 0.6s cubic-bezier(0.16, 1, 0.3, 1); }
+  .reveal.visible { opacity: 1; transform: translateY(0); }
+
+  /* ─── RESPONSIVE ─── */
+  @media (max-width: 1024px) {
+    .hero-inner { grid-template-columns: 1fr; text-align: center; }
+    .hero p { margin-left: auto; margin-right: auto; }
+    .hero-actions { justify-content: center; }
+    .hero-visual { margin-top: 2rem; }
+    .about-grid { grid-template-columns: 1fr; }
+    .project-card { grid-template-columns: 1fr; }
+    .project-visual { min-height: 240px; }
+  }
+  @media (max-width: 768px) {
+    .hero h1 { font-size: 2.5rem; }
+    section { padding: 4rem 1.25rem; }
+    .section-title { font-size: 2rem; }
+    .skills-wrapper { grid-template-columns: 1fr; }
+    .certs-grid { grid-template-columns: 1fr; }
+    .contact-cards { grid-template-columns: 1fr; }
+    .nav-links { display: none; }
+    .hamburger { display: flex; }
+    .nav-links.open { display: flex; flex-direction: column; position: absolute; top: 70px; left: 0; right: 0; background: var(--navy-900); padding: 1.5rem 2rem; gap: 1.25rem; border-bottom: 1px solid rgba(255,255,255,0.06); }
+    .resume-section h2 { font-size: 2rem; }
+  }
+  @media (max-width: 480px) {
+    .hero h1 { font-size: 2rem; }
+    .hero-card { padding: 1.5rem; }
+    .stats-row { grid-template-columns: 1fr; gap: 0.5rem; }
+    .hero-actions { flex-direction: column; align-items: center; }
+  }
+</style>
+</head>
+<body>
+
+<!-- Accessibility: Skip Link -->
+<a href="#about" class="skip-link">Skip to main content</a>
+
+<!-- PRELOADER -->
+<div class="preloader" id="preloader"><div class="preloader-spinner"></div><div class="preloader-text">Loading Portfolio...</div></div>
+
+<!-- SCROLL PROGRESS -->
+<div class="scroll-progress" id="scrollProgress"></div>
+
+<!-- BACK TO TOP -->
+<button class="back-to-top" id="backToTop" aria-label="Back to top">
+  <svg width="18" height="18" fill="none" stroke="var(--gold)" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M9 14V4M4 8l5-5 5 5"/></svg>
+</button>
+
+<!-- THEME TOGGLE -->
+<button class="theme-toggle" id="themeToggle" aria-label="Toggle dark mode"><span id="themeIcon">🌙</span></button>
+
+<!-- NAV -->
+<nav id="mainNav" role="navigation" aria-label="Main navigation">
+  <div class="nav-inner">
+    <a href="#hero" class="nav-logo" aria-label="Francis Adjei - Home">Francis<span>.</span></a>
+    <ul class="nav-links" id="navLinks">
+      <li><a href="#about">About</a></li>
+      <li><a href="#experience">Experience</a></li>
+      <li><a href="#projects">Projects</a></li>
+      <li><a href="#skills">Skills</a></li>
+      <li><a href="#resume">Résumé</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+    <button class="hamburger" id="hamburger" aria-label="Toggle navigation"><span></span><span></span><span></span></button>
+  </div>
+</nav>
+
+<!-- ═══════ HERO ═══════ -->
+<section class="hero" id="hero">
+  <div class="hero-grid"></div>
+  <div class="hero-particles" id="heroParticles"></div>
+  <div class="hero-inner">
+    <div class="hero-text">
+      <div class="hero-label">MPS Informatics — Data Analytics</div>
+      <h1>Francis Adjei<br><span class="highlight" id="heroTyping"></span><span class="typing-cursor"></span></h1>
+      <p>Bridging the gap between raw data and strategic decisions. Master's candidate at Northeastern University specializing in data mining, visualization, and predictive analytics — with a foundation in software engineering and IT leadership.</p>
+      <div class="hero-actions">
+        <a href="#projects" class="btn btn-primary">View Projects</a>
+        <a href="#contact" class="btn btn-outline">Get in Touch</a>
+      </div>
+    </div>
+    <div class="hero-visual">
+      <div class="hero-card">
+        <div class="initials">FA</div>
+        <div style="text-align:center; color:var(--slate-300); font-size:0.95rem;">
+          Northeastern University, Toronto<br>
+          <span style="color:var(--gold); font-weight:600;">MPS Informatics</span>
+        </div>
+        <div class="stats-row">
+          <div class="stat-item" data-target="5" data-percent="85" data-suffix="+">
+            <div class="stat-pulse"></div>
+            <div class="stat-ring-wrap"><svg class="stat-ring-svg" viewBox="0 0 64 64"><circle class="stat-ring-bg" cx="32" cy="32" r="28"/><circle class="stat-ring-fill" cx="32" cy="32" r="28"/></svg><div class="stat-ring-value"><span class="stat-num">0+</span></div></div>
+            <span class="stat-label">Projects</span>
+            <div class="stat-expand-hint">tap to explore</div>
+            <div class="stat-detail"><ul class="stat-detail-list">
+              <li><span class="detail-dot"></span>Capstone — RPM Dashboard (Healthcare)</li>
+              <li><span class="detail-dot"></span>Customer Segmentation (SQL/Tableau)</li>
+              <li><span class="detail-dot"></span>ETC System Analytics (R/Tableau)</li>
+              <li><span class="detail-dot"></span>GES Educational Dashboards</li>
+              <li><span class="detail-dot"></span>AmaliTech Frontend Platform</li>
+            </ul></div>
+          </div>
+          <div class="stat-item" data-target="3" data-percent="60" data-suffix="+">
+            <div class="stat-ring-wrap"><svg class="stat-ring-svg" viewBox="0 0 64 64"><circle class="stat-ring-bg" cx="32" cy="32" r="28"/><circle class="stat-ring-fill" cx="32" cy="32" r="28"/></svg><div class="stat-ring-value"><span class="stat-num">0+</span></div></div>
+            <span class="stat-label">Years Exp.</span>
+            <div class="stat-expand-hint">tap to explore</div>
+            <div class="stat-detail"><ul class="stat-detail-list">
+              <li><span class="detail-dot"></span>Data Analyst — GES (3 yrs)</li>
+              <li><span class="detail-dot"></span>Software Engineer — AmaliTech (2 yrs)</li>
+              <li><span class="detail-dot"></span>Data Entry — NHIA (1 yr)</li>
+            </ul></div>
+          </div>
+          <div class="stat-item" data-target="6" data-percent="90" data-suffix="+">
+            <div class="stat-ring-wrap"><svg class="stat-ring-svg" viewBox="0 0 64 64"><circle class="stat-ring-bg" cx="32" cy="32" r="28"/><circle class="stat-ring-fill" cx="32" cy="32" r="28"/></svg><div class="stat-ring-value"><span class="stat-num">0+</span></div></div>
+            <span class="stat-label">Tools</span>
+            <div class="stat-expand-hint">tap to explore</div>
+            <div class="stat-detail"><ul class="stat-detail-list">
+              <li><span class="detail-dot"></span>Tableau &amp; Power BI</li>
+              <li><span class="detail-dot"></span>Python &amp; R</li>
+              <li><span class="detail-dot"></span>SQL &amp; PostgreSQL</li>
+              <li><span class="detail-dot"></span>AWS &amp; Azure</li>
+              <li><span class="detail-dot"></span>Excel &amp; JIRA</li>
+              <li><span class="detail-dot"></span>Git &amp; ReactJS</li>
+            </ul></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════ ABOUT ═══════ -->
+<section id="about" class="bg-alt">
+  <div class="section-inner">
+    <div class="section-header reveal">
+      <span class="section-tag">About Me</span>
+      <h2 class="section-title">My Story</h2>
+      <div class="divider-line"></div>
+    </div>
+    <div class="about-grid">
+      <div class="about-sidebar reveal">
+        <div class="profile-block">
+          <div class="initials-sm">FA</div>
+          <h3>Francis Adjei</h3>
+          <p>Data Analyst · Software Engineer</p>
+        </div>
+        <ul class="info-list">
+          <li><span class="icon">📍</span><span class="label">Location</span> Brampton, ON, Canada</li>
+          <li><span class="icon">🎓</span><span class="label">Program</span> MPS Informatics, Northeastern</li>
+          <li><span class="icon">🔬</span><span class="label">Focus</span> Data Science &amp; Analytics</li>
+          <li><span class="icon">🏢</span><span class="label">Experience</span> 3+ Years in IT &amp; Data</li>
+          <li><span class="icon">🌍</span><span class="label">Origin</span> Ghana</li>
+        </ul>
+      </div>
+      <div class="about-content reveal">
+        <h3>From Code to Insights: My Professional Journey</h3>
+        <p>I am a data-driven professional with a unique blend of software engineering and data analytics expertise. My journey began with a Bachelor of Science in Information Technology from the University of Cape Coast in Ghana, where I built a strong foundation in programming, systems design, and problem-solving.</p>
+        <p>Over the past several years, I have worn many hats — from designing user interfaces and leading frontend engineering teams at AmaliTech to analyzing educational datasets and building Tableau dashboards at the Ghana Education Service. These experiences taught me that the most impactful work happens at the intersection of technology and strategy.</p>
+        <p>That insight led me to pursue a Master of Professional Studies in Informatics at Northeastern University (Toronto), concentrating in data mining, statistical modeling, healthcare analytics, and data visualization. This program has sharpened my analytical capabilities and equipped me to transform complex data into actionable business intelligence.</p>
+        <div class="highlight-box">
+          <h4>Career Vision</h4>
+          <p>I aspire to leverage my combined expertise in data analytics and software engineering to drive data-informed decision-making in innovative, impact-driven organizations — particularly in healthcare, finance, or technology sectors.</p>
+          <div class="career-tags"><span>Data Analyst</span><span>BI Developer</span><span>Analytics Engineer</span><span>Data Scientist</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════ EXPERIENCE TIMELINE ═══════ -->
+<section id="experience">
+  <div class="section-inner">
+    <div class="section-header reveal">
+      <span class="section-tag">Career Path</span>
+      <h2 class="section-title">Professional Experience</h2>
+      <p class="section-subtitle">A progressive career spanning data analysis, software engineering, and IT coordination across Ghana and Canada.</p>
+      <div class="divider-line"></div>
+    </div>
+    <div class="timeline reveal">
+      <div class="tl-track">
+        <div class="tl-item">
+          <div class="tl-dot"></div>
+          <div class="tl-date">2024 – Present</div>
+          <div class="tl-title">Master of Professional Studies in Informatics</div>
+          <div class="tl-org">Northeastern University, Toronto</div>
+          <div class="tl-desc">Concentration in data mining, statistical modeling, healthcare analytics, data visualization, and strategy consulting. Graduate-level coursework in machine learning and predictive analytics.</div>
+        </div>
+        <div class="tl-item">
+          <div class="tl-dot"></div>
+          <div class="tl-date">Nov 2021 – Oct 2024</div>
+          <div class="tl-title">Data Analyst / IT Coordinator</div>
+          <div class="tl-org">Ghana Education Service</div>
+          <div class="tl-desc">Analyzed large-scale educational datasets, built interactive Tableau dashboards for cross-departmental decision-making, and maintained school IT infrastructure. Performed statistical analysis to ensure data integrity and accuracy.</div>
+        </div>
+        <div class="tl-item">
+          <div class="tl-dot"></div>
+          <div class="tl-date">Apr 2021 – Jun 2023</div>
+          <div class="tl-title">Software Engineer &amp; UI/UX Designer (Team Lead)</div>
+          <div class="tl-org">AmaliTech Service, Ghana</div>
+          <div class="tl-desc">Led a frontend engineering team, designed a comprehensive curriculum for the media and design track, and built interactive dashboards and user-friendly interfaces for data visualization. Conducted data-driven user research.</div>
+        </div>
+        <div class="tl-item">
+          <div class="tl-dot"></div>
+          <div class="tl-date">Sep 2018 – Aug 2019</div>
+          <div class="tl-title">Data Entry Clerk</div>
+          <div class="tl-org">National Health Insurance Authority</div>
+          <div class="tl-desc">Managed large-scale datasets using Sage 300 ERP, ensured data accuracy and consistency, and identified and corrected data inconsistencies through validation processes.</div>
+        </div>
+        <div class="tl-item">
+          <div class="tl-dot"></div>
+          <div class="tl-date">2014 – 2018</div>
+          <div class="tl-title">B.Sc. Information Technology (2nd Class Upper)</div>
+          <div class="tl-org">University of Cape Coast, Ghana</div>
+          <div class="tl-desc">Graduated with a 3.1/4.0 GPA. Coursework in computer science, software development, database systems, and research methodologies.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════ PROJECTS ═══════ -->
+<section id="projects" class="bg-alt">
+  <div class="section-inner">
+    <div class="section-header reveal">
+      <span class="section-tag">Portfolio</span>
+      <h2 class="section-title">Featured Projects</h2>
+      <p class="section-subtitle">A curated selection of 5 projects demonstrating analytical rigor, technical depth, and real-world impact.</p>
+      <div class="divider-line"></div>
+    </div>
+
+    <!-- FILTER TABS -->
+    <div class="filter-bar reveal" role="tablist" aria-label="Filter projects">
+      <button class="filter-btn active" data-filter="all" role="tab" aria-selected="true">All Projects (5)</button>
+      <button class="filter-btn" data-filter="analytics" role="tab" aria-selected="false">Data Analytics</button>
+      <button class="filter-btn" data-filter="engineering" role="tab" aria-selected="false">Engineering</button>
+      <button class="filter-btn" data-filter="capstone" role="tab" aria-selected="false">Capstone</button>
+    </div>
+
+    <div class="projects-grid">
+
+      <!-- ══ PROJECT 1: CAPSTONE ══ -->
+      <div class="project-card capstone reveal" data-category="capstone engineering analytics">
+        <div class="project-visual gold-accent">
+          <div class="project-badge">★ Capstone Project</div>
+          <div class="project-num">01</div>
+          <div class="viz-container">
+            <!-- SVG: RPM Dashboard Architecture Mockup -->
+            <svg viewBox="0 0 280 200" xmlns="http://www.w3.org/2000/svg">
+              <text x="140" y="14" text-anchor="middle" fill="#94a3b8" font-size="8" font-family="Source Sans 3">RPM DASHBOARD — THREE-TIER ARCHITECTURE</text>
+              <!-- Frontend Box -->
+              <rect x="90" y="24" width="100" height="34" rx="6" fill="rgba(59,130,246,0.12)" stroke="rgba(59,130,246,0.35)" stroke-width="1"/>
+              <text x="140" y="38" text-anchor="middle" fill="#60a5fa" font-size="7.5" font-weight="700">REACT FRONTEND</text>
+              <text x="140" y="50" text-anchor="middle" fill="#94a3b8" font-size="6">TypeScript · Tailwind · Recharts</text>
+              <!-- Arrow down -->
+              <line x1="140" y1="58" x2="140" y2="72" stroke="rgba(212,168,83,0.5)" stroke-width="1.5" marker-end="url(#arrowG)"/>
+              <defs><marker id="arrowG" markerWidth="6" markerHeight="6" refX="5" refY="3" orient="auto"><path d="M0,0 L6,3 L0,6Z" fill="rgba(212,168,83,0.5)"/></marker></defs>
+              <!-- Backend Box -->
+              <rect x="75" y="72" width="130" height="34" rx="6" fill="rgba(212,168,83,0.1)" stroke="rgba(212,168,83,0.3)" stroke-width="1"/>
+              <text x="140" y="86" text-anchor="middle" fill="#e8c878" font-size="7.5" font-weight="700">FASTAPI BACKEND</text>
+              <text x="140" y="98" text-anchor="middle" fill="#94a3b8" font-size="6">8 Routers · JWT Auth · Fernet Encryption</text>
+              <!-- Arrow down -->
+              <line x1="140" y1="106" x2="140" y2="120" stroke="rgba(16,185,129,0.5)" stroke-width="1.5" marker-end="url(#arrowGr)"/>
+              <defs><marker id="arrowGr" markerWidth="6" markerHeight="6" refX="5" refY="3" orient="auto"><path d="M0,0 L6,3 L0,6Z" fill="rgba(16,185,129,0.5)"/></marker></defs>
+              <!-- Database Box -->
+              <rect x="80" y="120" width="120" height="34" rx="6" fill="rgba(16,185,129,0.1)" stroke="rgba(16,185,129,0.3)" stroke-width="1"/>
+              <text x="140" y="134" text-anchor="middle" fill="#10b981" font-size="7.5" font-weight="700">POSTGRESQL 15</text>
+              <text x="140" y="146" text-anchor="middle" fill="#94a3b8" font-size="6">5 Schemas · Row-Level Security · Audit</text>
+              <!-- Side: Role cards -->
+              <rect x="5" y="30" width="55" height="20" rx="4" fill="rgba(59,130,246,0.08)" stroke="rgba(59,130,246,0.2)" stroke-width="0.8"/>
+              <text x="32" y="42" text-anchor="middle" fill="#60a5fa" font-size="6">Doctor</text>
+              <rect x="5" y="55" width="55" height="20" rx="4" fill="rgba(16,185,129,0.08)" stroke="rgba(16,185,129,0.2)" stroke-width="0.8"/>
+              <text x="32" y="67" text-anchor="middle" fill="#10b981" font-size="6">Nurse</text>
+              <rect x="5" y="80" width="55" height="20" rx="4" fill="rgba(212,168,83,0.08)" stroke="rgba(212,168,83,0.2)" stroke-width="0.8"/>
+              <text x="32" y="92" text-anchor="middle" fill="#d4a853" font-size="6">Admin</text>
+              <rect x="5" y="105" width="55" height="20" rx="4" fill="rgba(255,255,255,0.05)" stroke="rgba(255,255,255,0.12)" stroke-width="0.8"/>
+              <text x="32" y="117" text-anchor="middle" fill="#94a3b8" font-size="6">Patient</text>
+              <text x="32" y="23" text-anchor="middle" fill="#64748b" font-size="6" font-weight="600">4 ROLES</text>
+              <!-- Side: Security -->
+              <rect x="220" y="30" width="55" height="55" rx="4" fill="rgba(239,68,68,0.06)" stroke="rgba(239,68,68,0.15)" stroke-width="0.8"/>
+              <text x="247" y="23" text-anchor="middle" fill="#64748b" font-size="6" font-weight="600">SECURITY</text>
+              <text x="247" y="44" text-anchor="middle" fill="#ef4444" font-size="6">JWT Auth</text>
+              <text x="247" y="55" text-anchor="middle" fill="#ef4444" font-size="6">PII Encrypt</text>
+              <text x="247" y="66" text-anchor="middle" fill="#ef4444" font-size="6">Audit Logs</text>
+              <text x="247" y="77" text-anchor="middle" fill="#ef4444" font-size="6">RBAC</text>
+              <!-- Cloud deploy -->
+              <rect x="220" y="100" width="55" height="55" rx="4" fill="rgba(59,130,246,0.06)" stroke="rgba(59,130,246,0.15)" stroke-width="0.8"/>
+              <text x="247" y="93" text-anchor="middle" fill="#64748b" font-size="6" font-weight="600">CLOUD</text>
+              <text x="247" y="114" text-anchor="middle" fill="#60a5fa" font-size="6">GCP</text>
+              <text x="247" y="125" text-anchor="middle" fill="#60a5fa" font-size="6">Cloud Run</text>
+              <text x="247" y="136" text-anchor="middle" fill="#60a5fa" font-size="6">Cloud SQL</text>
+              <text x="247" y="147" text-anchor="middle" fill="#60a5fa" font-size="6">Firebase</text>
+              <!-- Bottom KPIs -->
+              <rect x="25" y="165" width="60" height="28" rx="5" fill="rgba(212,168,83,0.1)" stroke="rgba(212,168,83,0.2)" stroke-width="1"/>
+              <text x="55" y="178" text-anchor="middle" fill="#e8c878" font-size="10" font-weight="700">50+</text>
+              <text x="55" y="188" text-anchor="middle" fill="#94a3b8" font-size="5.5">Tests</text>
+              <rect x="100" y="165" width="60" height="28" rx="5" fill="rgba(16,185,129,0.1)" stroke="rgba(16,185,129,0.2)" stroke-width="1"/>
+              <text x="130" y="178" text-anchor="middle" fill="#10b981" font-size="10" font-weight="700">5</text>
+              <text x="130" y="188" text-anchor="middle" fill="#94a3b8" font-size="5.5">DB Schemas</text>
+              <rect x="175" y="165" width="60" height="28" rx="5" fill="rgba(59,130,246,0.1)" stroke="rgba(59,130,246,0.2)" stroke-width="1"/>
+              <text x="205" y="178" text-anchor="middle" fill="#60a5fa" font-size="10" font-weight="700">8</text>
+              <text x="205" y="188" text-anchor="middle" fill="#94a3b8" font-size="5.5">API Routers</text>
+            </svg>
+          </div>
+          <div class="tech-stack"><span>React</span><span>FastAPI</span><span>PostgreSQL</span><span>Docker</span><span>GCP</span></div>
+        </div>
+        <div class="project-content">
+          <h3>Capstone: RPM Dashboard — Remote Patient Monitoring System</h3>
+          <div class="project-meta"><span class="project-date">Jan 2025 – Apr 2025</span><span class="project-role">Full-Stack Developer &amp; Architect</span></div>
+          <p>Designed and built a full-stack web application for remote patient monitoring, following a three-tier architecture: a React/TypeScript frontend with Recharts-powered analytics dashboards, a Python FastAPI backend with 8 API routers, and a PostgreSQL 15 database with 5 schemas enforcing strict data separation. The system supports 4 user roles (Doctor, Nurse, Admin, Patient), each with scoped access and capabilities.</p>
+          <ul class="project-outcomes">
+            <li>Architected a HIPAA-aligned security model with JWT authentication, Fernet PII encryption, row-level security, and an immutable audit log system</li>
+            <li>Built a formal PII access approval workflow — doctors request access with written justification, admin approves/denies, with configurable time-limited access (8 hours)</li>
+            <li>Designed 5 PostgreSQL schemas separating clinical, identifiable, audit, users, and research data — research views never join to identifiable data</li>
+            <li>Implemented CI/CD pipeline via GitHub Actions (50+ tests), Docker containerization, and GCP deployment (Cloud Run, Cloud SQL, Firebase Hosting)</li>
+            <li>Developed role-specific dashboards with real-time vitals tracking, alert management, wellness scores, and appointment scheduling</li>
+          </ul>
+          <div class="project-skills"><span>React / TypeScript</span><span>FastAPI / Python</span><span>PostgreSQL</span><span>Docker</span><span>GCP Cloud Run</span><span>JWT / RBAC</span><span>Healthcare IT</span><span>CI/CD</span></div>
+          <div class="reflection-note"><p><strong>Reflection</strong> This project was the most technically demanding work of my entire graduate program. Building a healthcare application taught me that data architecture decisions have ethical dimensions — separating PII from clinical data is not just a technical pattern, it is a patient safety imperative. Designing the role-based access control system forced me to think like a security architect, not just a developer. The experience of building a complete system from database schemas to cloud deployment gave me confidence that I can own complex technical projects end-to-end, and the healthcare domain deepened my commitment to pursuing data work that genuinely impacts people's lives.</p></div>
+        </div>
+      </div>
+
+      <!-- ══ PROJECT 2: CUSTOMER SEGMENTATION ══ -->
+      <div class="project-card reveal" data-category="analytics">
+        <div class="project-visual">
+          <div class="project-num">02</div>
+          <div class="viz-container">
+            <!-- SVG: Customer segment pie/donut chart -->
+            <svg viewBox="0 0 260 180" xmlns="http://www.w3.org/2000/svg">
+              <text x="130" y="16" text-anchor="middle" fill="#94a3b8" font-size="9" font-family="Source Sans 3">CUSTOMER SEGMENTS</text>
+              <circle cx="110" cy="100" r="55" fill="none" stroke="rgba(255,255,255,0.06)" stroke-width="18"/>
+              <!-- Segments -->
+              <circle cx="110" cy="100" r="55" fill="none" stroke="#3b82f6" stroke-width="18" stroke-dasharray="104 242" stroke-dashoffset="0" transform="rotate(-90 110 100)"/>
+              <circle cx="110" cy="100" r="55" fill="none" stroke="#60a5fa" stroke-width="18" stroke-dasharray="78 268" stroke-dashoffset="-104" transform="rotate(-90 110 100)"/>
+              <circle cx="110" cy="100" r="55" fill="none" stroke="#d4a853" stroke-width="18" stroke-dasharray="86 260" stroke-dashoffset="-182" transform="rotate(-90 110 100)"/>
+              <circle cx="110" cy="100" r="55" fill="none" stroke="#10b981" stroke-width="18" stroke-dasharray="78 268" stroke-dashoffset="-268" transform="rotate(-90 110 100)"/>
+              <!-- Center -->
+              <circle cx="110" cy="100" r="36" fill="rgba(10,22,40,0.9)"/>
+              <text x="110" y="96" text-anchor="middle" fill="#e8c878" font-size="14" font-weight="700" font-family="DM Serif Display">4</text>
+              <text x="110" y="108" text-anchor="middle" fill="#94a3b8" font-size="7">Segments</text>
+              <!-- Legend -->
+              <rect x="185" y="50" width="8" height="8" rx="2" fill="#3b82f6"/><text x="198" y="58" fill="#cbd5e1" font-size="8">High Value (30%)</text>
+              <rect x="185" y="68" width="8" height="8" rx="2" fill="#60a5fa"/><text x="198" y="76" fill="#cbd5e1" font-size="8">Growth (23%)</text>
+              <rect x="185" y="86" width="8" height="8" rx="2" fill="#d4a853"/><text x="198" y="94" fill="#cbd5e1" font-size="8">At Risk (25%)</text>
+              <rect x="185" y="104" width="8" height="8" rx="2" fill="#10b981"/><text x="198" y="112" fill="#cbd5e1" font-size="8">Loyal (22%)</text>
+              <!-- KPI -->
+              <rect x="185" y="132" width="65" height="32" rx="6" fill="rgba(59,130,246,0.12)" stroke="rgba(59,130,246,0.2)" stroke-width="1"/>
+              <text x="217" y="146" text-anchor="middle" fill="#60a5fa" font-size="12" font-weight="700">+15%</text>
+              <text x="217" y="158" text-anchor="middle" fill="#94a3b8" font-size="6">Campaign Lift</text>
+            </svg>
+          </div>
+          <div class="tech-stack"><span>SQL</span><span>Tableau</span><span>Excel</span></div>
+        </div>
+        <div class="project-content">
+          <h3>Customer Segmentation Analysis</h3>
+          <div class="project-meta"><span class="project-date">Nov 2024 – Jan 2025</span><span class="project-role">Data Analyst</span></div>
+          <p>Conducted a comprehensive customer segmentation analysis for a telecom company, identifying four distinct customer personas based on behavioral patterns and demographic attributes to drive more effective, targeted marketing strategies.</p>
+          <ul class="project-outcomes">
+            <li>Segmented 50,000+ customer records into four actionable personas using SQL-driven clustering</li>
+            <li>Improved marketing campaign effectiveness by 15% through refined audience targeting</li>
+            <li>Built interactive Tableau dashboards enabling real-time segment monitoring by stakeholders</li>
+          </ul>
+          <div class="project-skills"><span>Customer Analytics</span><span>SQL Queries</span><span>Data Visualization</span><span>Marketing Strategy</span></div>
+          <div class="reflection-note"><p><strong>Reflection</strong> This project taught me the power of combining quantitative segmentation with strategic marketing thinking. The biggest growth area was translating SQL query results into visual narratives that non-technical stakeholders could act on immediately. I also learned that segmentation is only valuable when paired with clear, actionable recommendations.</p></div>
+        </div>
+      </div>
+
+      <!-- ══ PROJECT 3: ETC SYSTEM ══ -->
+      <div class="project-card reveal" data-category="analytics">
+        <div class="project-visual green-accent">
+          <div class="project-num">03</div>
+          <div class="viz-container">
+            <!-- SVG: Traffic bar chart -->
+            <svg viewBox="0 0 260 180" xmlns="http://www.w3.org/2000/svg">
+              <text x="130" y="16" text-anchor="middle" fill="#94a3b8" font-size="9" font-family="Source Sans 3">TRAFFIC ENGAGEMENT TRENDS</text>
+              <line x1="30" y1="155" x2="250" y2="155" stroke="rgba(255,255,255,0.08)" stroke-width="1"/>
+              <!-- Bars - Before -->
+              <rect x="40" y="105" width="22" height="50" rx="3" fill="rgba(255,255,255,0.08)"/><text x="51" y="170" text-anchor="middle" fill="#64748b" font-size="6">Q1</text>
+              <rect x="80" y="90" width="22" height="65" rx="3" fill="rgba(255,255,255,0.08)"/><text x="91" y="170" text-anchor="middle" fill="#64748b" font-size="6">Q2</text>
+              <rect x="120" y="80" width="22" height="75" rx="3" fill="rgba(255,255,255,0.1)"/><text x="131" y="170" text-anchor="middle" fill="#64748b" font-size="6">Q3</text>
+              <rect x="160" y="65" width="22" height="90" rx="3" fill="rgba(16,185,129,0.25)"/><text x="171" y="170" text-anchor="middle" fill="#64748b" font-size="6">Q4</text>
+              <!-- Bars - After (overlay, taller) -->
+              <rect x="44" y="85" width="14" height="70" rx="2" fill="#10b981" opacity="0.7"/>
+              <rect x="84" y="65" width="14" height="90" rx="2" fill="#10b981" opacity="0.75"/>
+              <rect x="124" y="50" width="14" height="105" rx="2" fill="#10b981" opacity="0.8"/>
+              <rect x="164" y="35" width="14" height="120" rx="2" fill="#10b981" opacity="0.9"/>
+              <!-- Trend line -->
+              <polyline points="51,85 91,65 131,50 171,35" fill="none" stroke="#e8c878" stroke-width="1.5" stroke-dasharray="4" opacity="0.7"/>
+              <!-- KPI badge -->
+              <rect x="195" y="30" width="55" height="40" rx="8" fill="rgba(16,185,129,0.12)" stroke="rgba(16,185,129,0.3)" stroke-width="1"/>
+              <text x="222" y="48" text-anchor="middle" fill="#10b981" font-size="14" font-weight="700">+20%</text>
+              <text x="222" y="62" text-anchor="middle" fill="#94a3b8" font-size="6">Engagement</text>
+              <!-- Legend -->
+              <rect x="195" y="90" width="8" height="8" rx="2" fill="rgba(255,255,255,0.08)"/><text x="208" y="98" fill="#64748b" font-size="7">Before</text>
+              <rect x="195" y="106" width="8" height="8" rx="2" fill="#10b981"/><text x="208" y="114" fill="#64748b" font-size="7">After</text>
+            </svg>
+          </div>
+          <div class="tech-stack"><span>R</span><span>Tableau</span><span>Stats</span></div>
+        </div>
+        <div class="project-content">
+          <h3>Electronic Toll Collection (ETC) System Analytics</h3>
+          <div class="project-meta"><span class="project-date">Aug 2022 – Dec 2023</span><span class="project-role">Analyst &amp; Dashboard Developer</span></div>
+          <p>Analyzed traffic patterns and user engagement data for an Electronic Toll Collection system, building comprehensive multi-view dashboards that visualized trends across platforms and directly informed operational and content strategies.</p>
+          <ul class="project-outcomes">
+            <li>Identified key engagement patterns across toll collection platforms using R statistical analysis</li>
+            <li>Achieved a 20% increase in user engagement through data-informed content strategy recommendations</li>
+            <li>Developed a multi-view Tableau dashboard for real-time trend monitoring used by operations team</li>
+          </ul>
+          <div class="project-skills"><span>R Programming</span><span>Traffic Analytics</span><span>Dashboard Design</span><span>Pattern Recognition</span></div>
+          <div class="reflection-note"><p><strong>Reflection</strong> Working with real-world traffic data taught me to handle messy, high-volume datasets and extract meaningful signals from noise. The iterative nature of this analysis — where each discovery led to new questions — reinforced the importance of exploratory data analysis before jumping to conclusions.</p></div>
+        </div>
+      </div>
+
+      <!-- ══ PROJECT 4: GES DASHBOARDS ══ -->
+      <div class="project-card reveal" data-category="analytics">
+        <div class="project-visual">
+          <div class="project-num">04</div>
+          <div class="viz-container">
+            <!-- SVG: School analytics dashboard mockup -->
+            <svg viewBox="0 0 260 180" xmlns="http://www.w3.org/2000/svg">
+              <text x="130" y="16" text-anchor="middle" fill="#94a3b8" font-size="9" font-family="Source Sans 3">EDUCATIONAL DASHBOARD</text>
+              <!-- KPI Cards Row -->
+              <rect x="15" y="28" width="70" height="40" rx="6" fill="rgba(59,130,246,0.1)" stroke="rgba(59,130,246,0.2)" stroke-width="1"/>
+              <text x="50" y="44" text-anchor="middle" fill="#60a5fa" font-size="12" font-weight="700">12.4K</text>
+              <text x="50" y="58" text-anchor="middle" fill="#94a3b8" font-size="6">Students</text>
+              <rect x="95" y="28" width="70" height="40" rx="6" fill="rgba(16,185,129,0.1)" stroke="rgba(16,185,129,0.2)" stroke-width="1"/>
+              <text x="130" y="44" text-anchor="middle" fill="#10b981" font-size="12" font-weight="700">78%</text>
+              <text x="130" y="58" text-anchor="middle" fill="#94a3b8" font-size="6">Pass Rate</text>
+              <rect x="175" y="28" width="70" height="40" rx="6" fill="rgba(212,168,83,0.1)" stroke="rgba(212,168,83,0.2)" stroke-width="1"/>
+              <text x="210" y="44" text-anchor="middle" fill="#d4a853" font-size="12" font-weight="700">3.2</text>
+              <text x="210" y="58" text-anchor="middle" fill="#94a3b8" font-size="6">Avg GPA</text>
+              <!-- Mini chart area -->
+              <rect x="15" y="78" width="140" height="85" rx="6" fill="rgba(255,255,255,0.03)" stroke="rgba(255,255,255,0.06)" stroke-width="1"/>
+              <text x="25" y="93" fill="#94a3b8" font-size="7">Performance Trend</text>
+              <polyline points="25,145 45,135 65,125 85,130 105,115 125,108 145,100" fill="none" stroke="#3b82f6" stroke-width="2" stroke-linecap="round"/>
+              <polyline points="25,148 45,142 65,138 85,140 105,135 125,130 145,125" fill="none" stroke="#d4a853" stroke-width="1.5" stroke-dasharray="3" stroke-linecap="round"/>
+              <!-- Mini horizontal bars -->
+              <rect x="168" y="78" width="80" height="85" rx="6" fill="rgba(255,255,255,0.03)" stroke="rgba(255,255,255,0.06)" stroke-width="1"/>
+              <text x="178" y="93" fill="#94a3b8" font-size="7">By Department</text>
+              <rect x="178" y="100" width="50" height="8" rx="2" fill="#3b82f6" opacity="0.7"/>
+              <rect x="178" y="114" width="40" height="8" rx="2" fill="#60a5fa" opacity="0.6"/>
+              <rect x="178" y="128" width="58" height="8" rx="2" fill="#10b981" opacity="0.7"/>
+              <rect x="178" y="142" width="35" height="8" rx="2" fill="#d4a853" opacity="0.6"/>
+            </svg>
+          </div>
+          <div class="tech-stack"><span>Tableau</span><span>Excel</span><span>SQL</span><span>Validation</span></div>
+        </div>
+        <div class="project-content">
+          <h3>Educational Data Analytics — GES Dashboards</h3>
+          <div class="project-meta"><span class="project-date">Nov 2021 – Oct 2024</span><span class="project-role">Data Analyst</span></div>
+          <p>As Data Analyst at the Ghana Education Service, designed and deployed interactive Tableau dashboards that tracked student performance, departmental metrics, and operational KPIs — transforming how school leadership accessed and interpreted data for strategic planning.</p>
+          <ul class="project-outcomes">
+            <li>Analyzed 12,000+ student records to identify performance trends and at-risk populations</li>
+            <li>Created cross-departmental dashboards adopted by school leadership for quarterly planning</li>
+            <li>Performed rigorous data validation and statistical analysis, improving data integrity by 30%</li>
+            <li>Collaborated with stakeholders across 4 departments to define KPIs and reporting requirements</li>
+          </ul>
+          <div class="project-skills"><span>Educational Analytics</span><span>Stakeholder Reporting</span><span>Data Quality</span><span>Statistical Analysis</span></div>
+          <div class="reflection-note"><p><strong>Reflection</strong> This role solidified my passion for data-driven decision-making. The most valuable lesson was learning to translate technical findings into language that non-technical school administrators could use. Working across departments also showed me how analytics can bridge communication gaps and unite diverse stakeholders around shared objectives.</p></div>
+        </div>
+      </div>
+
+      <!-- ══ PROJECT 5: AMALITECH FRONTEND PLATFORM ══ -->
+      <div class="project-card reveal" data-category="engineering">
+        <div class="project-visual red-accent">
+          <div class="project-num">05</div>
+          <div class="viz-container">
+            <!-- SVG: UI Component / Design System mockup -->
+            <svg viewBox="0 0 260 180" xmlns="http://www.w3.org/2000/svg">
+              <text x="130" y="16" text-anchor="middle" fill="#94a3b8" font-size="9" font-family="Source Sans 3">FRONTEND PLATFORM &amp; DESIGN SYSTEM</text>
+              <!-- Browser frame -->
+              <rect x="20" y="28" width="220" height="140" rx="8" fill="rgba(255,255,255,0.04)" stroke="rgba(255,255,255,0.1)" stroke-width="1"/>
+              <rect x="20" y="28" width="220" height="18" rx="8" fill="rgba(255,255,255,0.06)"/>
+              <rect x="20" y="38" width="220" height="8" fill="rgba(255,255,255,0.06)"/>
+              <circle cx="32" cy="37" r="3" fill="#ef4444"/><circle cx="42" cy="37" r="3" fill="#d4a853"/><circle cx="52" cy="37" r="3" fill="#10b981"/>
+              <!-- Nav bar -->
+              <rect x="25" y="50" width="210" height="12" rx="2" fill="rgba(59,130,246,0.15)"/>
+              <rect x="30" y="53" width="25" height="6" rx="1" fill="rgba(255,255,255,0.2)"/>
+              <rect x="60" y="53" width="18" height="6" rx="1" fill="rgba(255,255,255,0.1)"/>
+              <rect x="82" y="53" width="18" height="6" rx="1" fill="rgba(255,255,255,0.1)"/>
+              <rect x="104" y="53" width="18" height="6" rx="1" fill="rgba(255,255,255,0.1)"/>
+              <!-- Content blocks -->
+              <rect x="28" y="68" width="95" height="50" rx="4" fill="rgba(59,130,246,0.08)" stroke="rgba(59,130,246,0.15)" stroke-width="1"/>
+              <rect x="35" y="75" width="40" height="5" rx="1" fill="rgba(255,255,255,0.15)"/>
+              <rect x="35" y="84" width="75" height="3" rx="1" fill="rgba(255,255,255,0.06)"/>
+              <rect x="35" y="90" width="60" height="3" rx="1" fill="rgba(255,255,255,0.06)"/>
+              <rect x="35" y="100" width="45" height="12" rx="3" fill="rgba(59,130,246,0.3)"/>
+              <rect x="130" y="68" width="100" height="50" rx="4" fill="rgba(212,168,83,0.08)" stroke="rgba(212,168,83,0.15)" stroke-width="1"/>
+              <rect x="137" y="75" width="40" height="5" rx="1" fill="rgba(255,255,255,0.15)"/>
+              <rect x="137" y="84" width="80" height="3" rx="1" fill="rgba(255,255,255,0.06)"/>
+              <rect x="137" y="90" width="55" height="3" rx="1" fill="rgba(255,255,255,0.06)"/>
+              <rect x="137" y="100" width="45" height="12" rx="3" fill="rgba(212,168,83,0.3)"/>
+              <!-- Bottom cards -->
+              <rect x="28" y="125" width="62" height="35" rx="4" fill="rgba(16,185,129,0.08)" stroke="rgba(16,185,129,0.15)" stroke-width="1"/>
+              <rect x="96" y="125" width="62" height="35" rx="4" fill="rgba(255,255,255,0.03)" stroke="rgba(255,255,255,0.08)" stroke-width="1"/>
+              <rect x="164" y="125" width="66" height="35" rx="4" fill="rgba(239,68,68,0.06)" stroke="rgba(239,68,68,0.12)" stroke-width="1"/>
+              <!-- Code bracket -->
+              <text x="107" y="148" fill="rgba(255,255,255,0.15)" font-size="11" font-family="JetBrains Mono">&lt;/&gt;</text>
+            </svg>
+          </div>
+          <div class="tech-stack"><span>React</span><span>JavaScript</span><span>CSS</span><span>Figma</span></div>
+        </div>
+        <div class="project-content">
+          <h3>AmaliTech Frontend Training Platform</h3>
+          <div class="project-meta"><span class="project-date">Apr 2021 – Jun 2023</span><span class="project-role">Team Lead &amp; UI/UX Designer</span></div>
+          <p>Led the design and development of a comprehensive learning platform and curriculum for AmaliTech's frontend engineering track. Designed the UI/UX for course modules covering HTML, CSS, JavaScript, React, and Redux, while leading a team of developers through Agile sprints to deliver the platform.</p>
+          <ul class="project-outcomes">
+            <li>Designed and built a complete frontend curriculum used to train 100+ junior developers</li>
+            <li>Led a cross-functional team through Agile development sprints using JIRA and Git</li>
+            <li>Created a responsive, accessible design system with reusable React components</li>
+            <li>Conducted data-driven UX research to optimize learning paths and completion rates</li>
+          </ul>
+          <div class="project-skills"><span>React / Redux</span><span>UI/UX Design</span><span>Team Leadership</span><span>Agile / Scrum</span><span>Curriculum Design</span></div>
+          <div class="reflection-note"><p><strong>Reflection</strong> This project was where I first understood the power of combining technical development with data-driven design thinking. Leading a team taught me how to balance competing priorities, and watching junior developers succeed with our curriculum was deeply rewarding. The experience of building both the product and the process behind it shaped my approach to every project since.</p></div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ═══════ SKILLS ═══════ -->
+<section id="skills">
+  <div class="section-inner">
+    <div class="section-header reveal">
+      <span class="section-tag">Expertise</span>
+      <h2 class="section-title">Skills &amp; Certifications</h2>
+      <p class="section-subtitle">A comprehensive toolkit spanning data analytics, software development, cloud platforms, and project management.</p>
+      <div class="divider-line"></div>
+    </div>
+    <div class="skills-wrapper">
+      <div class="skill-category reveal">
+        <h4><span class="cat-icon">📐</span> Data Science &amp; Analytics</h4>
+        <div class="skill-tags"><span>Machine Learning</span><span>Predictive Analytics</span><span>Statistical Modeling</span><span>Data Mining</span><span>Data Cleaning</span><span>Data Visualization</span></div>
+      </div>
+      <div class="skill-category reveal">
+        <h4><span class="cat-icon">💻</span> Programming Languages</h4>
+        <div class="skill-tags"><span>Python</span><span>R</span><span>SQL</span><span>JavaScript</span><span>Java</span><span>HTML / CSS</span></div>
+      </div>
+      <div class="skill-category reveal">
+        <h4><span class="cat-icon">🛠️</span> Tools &amp; Platforms</h4>
+        <div class="skill-tags"><span>Tableau</span><span>Power BI</span><span>MS Excel</span><span>PostgreSQL</span><span>AWS</span><span>Azure</span><span>Git</span><span>JIRA</span></div>
+      </div>
+      <div class="skill-category reveal">
+        <h4><span class="cat-icon">🤝</span> Professional Skills</h4>
+        <div class="skill-tags"><span>Project Management</span><span>Agile / Scrum</span><span>Team Leadership</span><span>Stakeholder Communication</span><span>Strategic Consulting</span><span>UI/UX Design</span></div>
+      </div>
+    </div>
+    <div class="certs-grid">
+      <div class="cert-card reveal"><div class="cert-icon">☁️</div><h5>AWS Cloud Computing</h5><p>Amazon Web Services</p></div>
+      <div class="cert-card reveal"><div class="cert-icon">📊</div><h5>Power BI &amp; Tableau Advanced</h5><p>Advanced Data Visualization</p></div>
+      <div class="cert-card reveal"><div class="cert-icon">🔄</div><h5>Agile Project Management</h5><p>Scrum &amp; Kanban</p></div>
+      <div class="cert-card reveal"><div class="cert-icon">⚛️</div><h5>Front-End Engineer Path</h5><p>Codecademy</p></div>
+      <div class="cert-card reveal"><div class="cert-icon">📜</div><h5>JavaScript &amp; Java Programming</h5><p>Sololearn</p></div>
+      <div class="cert-card reveal"><div class="cert-icon">✅</div><h5>LinkedIn Skill Assessments</h5><p>JavaScript, CSS, OOP, Agile</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════ RESUME ═══════ -->
+<section class="resume-section" id="resume">
+  <div class="section-inner">
+    <h2>Download My Résumé</h2>
+    <p>Get a comprehensive overview of my education, experience, and qualifications.</p>
+    <div class="resume-btns">
+      <a href="#" class="btn btn-primary" onclick="alert('Replace this href with your hosted résumé PDF link.'); return false;">Download Résumé (PDF)</a>
+      <a href="https://linkedin.com/in/adjei-francis-91a40016b" target="_blank" class="btn btn-outline">View LinkedIn Profile →</a>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════ CONTACT ═══════ -->
+<section id="contact" class="bg-alt">
+  <div class="section-inner">
+    <div class="section-header reveal">
+      <span class="section-tag">Get in Touch</span>
+      <h2 class="section-title">Let's Connect</h2>
+      <p class="section-subtitle">Open to data analytics roles, collaborations, and networking opportunities.</p>
+      <div class="divider-line"></div>
+    </div>
+    <div class="contact-cards">
+      <a href="mailto:adjei.f@northeastern.edu" class="contact-card reveal">
+        <div class="tooltip">Click to send email</div>
+        <div class="c-icon">✉️</div><h4>Email</h4><p>adjei.f@northeastern.edu</p>
+      </a>
+      <a href="https://linkedin.com/in/adjei-francis-91a40016b" target="_blank" class="contact-card reveal">
+        <div class="tooltip">Open LinkedIn profile</div>
+        <div class="c-icon">💼</div><h4>LinkedIn</h4><p>linkedin.com/in/adjei-francis</p>
+      </a>
+      <a href="tel:+14374776671" class="contact-card reveal">
+        <div class="tooltip">Click to call</div>
+        <div class="c-icon">📱</div><h4>Phone</h4><p>437-477-6671</p>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <p>&copy; 2025 Francis Adjei. Built for the MPS Informatics Capstone Portfolio — <a href="https://www.northeastern.edu" target="_blank">Northeastern University</a>, Toronto.</p>
+</footer>
+
+<script>
+(function() {
+  'use strict';
+
+  // 1. PRELOADER
+  const preloader = document.getElementById('preloader');
+  window.addEventListener('load', () => {
+    setTimeout(() => preloader.classList.add('hidden'), 600);
+    setTimeout(() => preloader.remove(), 1100);
+  });
+
+  // 2. TYPING ANIMATION
+  const typingEl = document.getElementById('heroTyping');
+  const phrases = ['Data Analyst & Engineer', 'Data Visualization Expert', 'Machine Learning Enthusiast', 'BI & Analytics Professional'];
+  let pIdx = 0, cIdx = 0, deleting = false;
+  function typePhrase() {
+    const cur = phrases[pIdx];
+    if (!deleting) {
+      typingEl.textContent = cur.substring(0, ++cIdx);
+      if (cIdx === cur.length) { deleting = true; setTimeout(typePhrase, 2200); return; }
+      setTimeout(typePhrase, 70);
+    } else {
+      typingEl.textContent = cur.substring(0, --cIdx);
+      if (cIdx === 0) { deleting = false; pIdx = (pIdx + 1) % phrases.length; setTimeout(typePhrase, 400); return; }
+      setTimeout(typePhrase, 40);
+    }
+  }
+  setTimeout(typePhrase, 800);
+
+  // 3. PARTICLES
+  const pc = document.getElementById('heroParticles');
+  for (let i = 0; i < 25; i++) {
+    const p = document.createElement('div'); p.classList.add('particle');
+    const s = Math.random() * 4 + 2;
+    Object.assign(p.style, { width: s+'px', height: s+'px', left: Math.random()*100+'%', top: (Math.random()*100+100)+'%', animationDuration: (Math.random()*15+10)+'s', animationDelay: (Math.random()*10)+'s', opacity: Math.random()*0.4+0.1 });
+    if (Math.random() > 0.5) p.style.background = 'rgba(59,130,246,0.2)';
+    pc.appendChild(p);
+  }
+
+  // 4. SCROLL HANDLERS
+  const scrollBar = document.getElementById('scrollProgress');
+  const backToTop = document.getElementById('backToTop');
+  const mainNav = document.getElementById('mainNav');
+  const sections = document.querySelectorAll('section[id]');
+  const navAnchors = document.querySelectorAll('.nav-links a');
+  let ticking = false;
+  window.addEventListener('scroll', () => {
+    if (!ticking) { requestAnimationFrame(() => {
+      const sT = window.scrollY, dH = document.documentElement.scrollHeight - window.innerHeight;
+      scrollBar.style.width = (sT / dH * 100) + '%';
+      backToTop.classList.toggle('visible', sT > 500);
+      mainNav.classList.toggle('scrolled', sT > 50);
+      // Active nav
+      let cur = '';
+      sections.forEach(s => { if (sT + 120 >= s.offsetTop) cur = s.id; });
+      navAnchors.forEach(a => { a.classList.toggle('active', a.getAttribute('href') === '#' + cur); });
+      ticking = false;
+    }); ticking = true; }
+  });
+  backToTop.addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
+
+  // 5. HAMBURGER
+  const hamburger = document.getElementById('hamburger');
+  const navLinks = document.getElementById('navLinks');
+  hamburger.addEventListener('click', () => navLinks.classList.toggle('open'));
+  navLinks.querySelectorAll('a').forEach(l => l.addEventListener('click', () => navLinks.classList.remove('open')));
+
+  // 6. SCROLL REVEAL
+  const revealObs = new IntersectionObserver((entries) => {
+    entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('visible'); revealObs.unobserve(e.target); } });
+  }, { threshold: 0.08, rootMargin: '0px 0px -40px 0px' });
+  document.querySelectorAll('.reveal').forEach((el, i) => { el.style.transitionDelay = (i % 4) * 0.08 + 's'; revealObs.observe(el); });
+
+  // 7. STAT RINGS
+  const statItems = document.querySelectorAll('.stat-item');
+  const circ = 2 * Math.PI * 28;
+  let statsAnimated = false;
+  function animateStats() {
+    if (statsAnimated) return; statsAnimated = true;
+    statItems.forEach((item, idx) => {
+      const target = +item.dataset.target, pct = +item.dataset.percent, sfx = item.dataset.suffix || '';
+      const numEl = item.querySelector('.stat-num'), ring = item.querySelector('.stat-ring-fill');
+      setTimeout(() => {
+        ring.style.strokeDashoffset = circ - (circ * pct / 100);
+        let cur = 0; const start = performance.now();
+        (function upd(now) {
+          const p = Math.min((now - start) / 1200, 1), eased = 1 - Math.pow(1 - p, 3);
+          numEl.textContent = Math.round(eased * target) + sfx;
+          if (p < 1) requestAnimationFrame(upd);
+        })(start);
+      }, idx * 200);
+    });
+  }
+  statItems.forEach(item => item.addEventListener('click', () => {
+    const was = item.classList.contains('expanded');
+    statItems.forEach(s => s.classList.remove('expanded'));
+    if (!was) item.classList.add('expanded');
+  }));
+  document.addEventListener('click', e => { if (!e.target.closest('.stat-item')) statItems.forEach(s => s.classList.remove('expanded')); });
+  const heroCard = document.querySelector('.hero-card');
+  if (heroCard) new IntersectionObserver(([e]) => { if (e.isIntersecting) animateStats(); }, { threshold: 0.5 }).observe(heroCard);
+
+  // 8. PROJECT FILTER
+  const filterBtns = document.querySelectorAll('.filter-btn');
+  const projectCards = document.querySelectorAll('.project-card');
+  filterBtns.forEach(btn => {
+    btn.addEventListener('click', () => {
+      filterBtns.forEach(b => { b.classList.remove('active'); b.setAttribute('aria-selected', 'false'); });
+      btn.classList.add('active'); btn.setAttribute('aria-selected', 'true');
+      const filter = btn.dataset.filter;
+      projectCards.forEach(card => {
+        const cats = card.dataset.category || '';
+        const show = filter === 'all' || cats.includes(filter);
+        card.classList.toggle('hidden-card', !show);
+        if (show) { card.style.opacity = '0'; card.style.transform = 'translateY(20px)';
+          setTimeout(() => { card.style.transition = 'all 0.4s ease'; card.style.opacity = '1'; card.style.transform = 'translateY(0)'; }, 50);
+        }
+      });
+    });
+  });
+
+  // 9. PROJECT CARD 3D TILT
+  projectCards.forEach(card => {
+    card.addEventListener('mousemove', e => {
+      const r = card.getBoundingClientRect(), x = e.clientX - r.left, y = e.clientY - r.top;
+      card.style.transform = `perspective(800px) rotateX(${((y-r.height/2)/r.height*2)*-2}deg) rotateY(${((x-r.width/2)/r.width*2)*2}deg) translateY(-4px)`;
+    });
+    card.addEventListener('mouseleave', () => { card.style.transform = ''; });
+  });
+
+  // 10. DARK MODE
+  const themeToggle = document.getElementById('themeToggle');
+  const themeIcon = document.getElementById('themeIcon');
+  let isDark = false;
+  themeToggle.addEventListener('click', () => {
+    isDark = !isDark;
+    document.body.classList.toggle('dark-mode', isDark);
+    themeIcon.textContent = isDark ? '☀️' : '🌙';
+  });
+
+  // 11. SMOOTH SCROLL
+  document.querySelectorAll('a[href^="#"]').forEach(a => {
+    a.addEventListener('click', function(e) { e.preventDefault(); const t = document.querySelector(this.getAttribute('href')); if (t) t.scrollIntoView({ behavior: 'smooth' }); });
+  });
+
+  // 12. PARALLAX
+  const heroVisual = document.querySelector('.hero-visual');
+  window.addEventListener('scroll', () => { if (heroVisual && window.scrollY < window.innerHeight) heroVisual.style.transform = `translateY(${window.scrollY * 0.12}px)`; });
+
+  // 13. KEYBOARD
+  document.addEventListener('keydown', e => {
+    if (e.key === 't' && !e.ctrlKey && !e.metaKey && document.activeElement.tagName !== 'INPUT') themeToggle.click();
+    if (e.key === 'Escape') navLinks.classList.remove('open');
+  });
+})();
+</script>
+</body>
+</html>
